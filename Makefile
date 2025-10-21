@@ -1,11 +1,13 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -Werror -std=c11
-TARGET = build/Quest_1
-SOURCE = src/state_sort.c
 
-all: $(TARGET)
+all: build/Quest_1 build/Quest_2
 
-$(TARGET): $(SOURCE)
+build/Quest_1: src/state_sort.c
+	mkdir -p build
+	$(CC) $(CFLAGS) -o $@ $<
+
+build/Quest_2: src/state_search.c
 	mkdir -p build
 	$(CC) $(CFLAGS) -o $@ $<
 
